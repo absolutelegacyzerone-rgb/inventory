@@ -207,6 +207,7 @@ body.typing{padding-bottom:60vh}body.typing .nav{display:none}
 body:has(#bedw.pop){overflow:hidden}
 *:has(>#bedw.pop),*:has(>#beef #bedw.pop),.card:has(#bedw.pop),section:has(#bedw.pop){backdrop-filter:none!important;-webkit-backdrop-filter:none!important;transform:none!important;filter:none!important;animation:none!important}
 body:has(#bedw.pop) #toast{bottom:auto;top:calc(env(safe-area-inset-top,0px) + 14px)}
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 12px}.pgrid button{position:relative;padding:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--in);aspect-ratio:1;cursor:pointer}.pgrid img{width:100%;height:100%;object-fit:cover;display:block}.pgrid span{position:absolute;left:0;right:0;bottom:0;font-size:10px;font-weight:700;padding:2px 4px;background:rgba(0,0,0,.65);color:#fff;text-align:center}
 /* pilihan WhatsApp */
 .wch{display:grid;gap:10px;margin:14px 0 10px}
 .wpa{display:flex;align-items:center;gap:12px;width:100%;padding:14px;border:0;border-radius:16px;font:800 16px 'Rajdhani',sans-serif;text-align:left;cursor:pointer;transition:transform .1s}
@@ -271,6 +272,7 @@ body:has(#bedw.pop) #toast{bottom:auto;top:calc(env(safe-area-inset-top,0px) + 1
 <div class="card"><div class="r"><h2 style="margin:0">2 · STOK DAGING</h2></div><textarea id="t2" rows="9" readonly class="in"></textarea><canvas id="cvB"></canvas><div class="btns"><button class="wab" onclick="wa('t2')"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.600 15.100L2 22l5-1.300A10 10 0 1 0 12 2zm0 18.200c-1.500 0-3-.400-4.300-1.200l-.300-.200-3 .800.800-2.900-.200-.300A8.200 8.200 0 1 1 12 20.200zm4.500-6.100c-.200-.100-1.500-.700-1.700-.800s-.400-.100-.600.100-.700.800-.800 1-.300.200-.500.100a6.700 6.700 0 0 1-3.300-2.900c-.300-.400.200-.400.700-1.300.100-.200 0-.300 0-.400l-.800-1.800c-.200-.500-.400-.400-.600-.400h-.500a1 1 0 0 0-.700.300 2.900 2.900 0 0 0-.900 2.100c0 1.300.900 2.500 1 2.700s1.800 2.800 4.400 3.900c1.600.700 2.300.800 3.100.600.500-.100 1.500-.600 1.700-1.200s.200-1.100.200-1.200-.300-.200-.500-.300z"/></svg> WhatsApp</button><button class="shb" onclick="shareC('cvB','STOK_DAGING')">📤 Bagikan gambar</button><button class="dlb" onclick="dl('cvB','STOK_DAGING')" aria-label="Download gambar">⬇</button></div></div>
 <div class="card"><div class="r"><h2 style="margin:0">3 · WASTE</h2></div><textarea id="t3" rows="8" readonly class="in"></textarea><canvas id="cvW"></canvas><div class="btns"><button class="wab" onclick="wa('t3')"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.600 15.100L2 22l5-1.300A10 10 0 1 0 12 2zm0 18.200c-1.500 0-3-.400-4.300-1.200l-.300-.200-3 .800.800-2.900-.200-.300A8.200 8.200 0 1 1 12 20.200zm4.500-6.100c-.200-.100-1.500-.700-1.700-.800s-.400-.100-.600.100-.700.800-.800 1-.300.200-.500.100a6.700 6.700 0 0 1-3.300-2.900c-.300-.400.200-.400.700-1.300.100-.200 0-.300 0-.400l-.800-1.800c-.200-.500-.400-.400-.600-.400h-.500a1 1 0 0 0-.700.300 2.900 2.900 0 0 0-.900 2.100c0 1.300.900 2.500 1 2.700s1.800 2.800 4.400 3.900c1.600.700 2.300.800 3.100.600.500-.100 1.500-.600 1.700-1.200s.200-1.100.200-1.200-.300-.200-.500-.300z"/></svg> WhatsApp</button><button class="shb" onclick="shareC('cvW','WASTE')">📤 Bagikan gambar</button><button class="dlb" onclick="dl('cvW','WASTE')" aria-label="Download gambar">⬇</button></div></div>
 <div class="card"><div class="r"><h2 style="margin:0">4 · JOBDESK</h2></div><textarea id="t4" rows="9" readonly class="in"></textarea><canvas id="cvJ2"></canvas><div class="btns"><button class="wab" onclick="wa('t4')"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.600 15.100L2 22l5-1.300A10 10 0 1 0 12 2zm0 18.200c-1.500 0-3-.400-4.300-1.200l-.300-.200-3 .800.800-2.900-.200-.300A8.200 8.200 0 1 1 12 20.200zm4.500-6.100c-.200-.100-1.500-.700-1.700-.800s-.400-.100-.600.100-.700.800-.800 1-.300.200-.500.100a6.700 6.700 0 0 1-3.300-2.900c-.300-.400.200-.400.700-1.300.100-.200 0-.300 0-.400l-.800-1.800c-.200-.500-.400-.400-.600-.400h-.500a1 1 0 0 0-.700.300 2.900 2.900 0 0 0-.900 2.100c0 1.300.900 2.500 1 2.700s1.800 2.800 4.400 3.900c1.600.700 2.300.800 3.100.600.500-.100 1.500-.600 1.700-1.200s.200-1.100.200-1.200-.300-.200-.500-.300z"/></svg> WhatsApp</button><button class="shb" onclick="shareC('cvJ2','JOBDESK')">📤 Bagikan gambar</button><button class="dlb" onclick="dl('cvJ2','JOBDESK')" aria-label="Download gambar">⬇</button></div></div>
+<div class="card"><div class="r"><h2 style="margin:0">5 · FOTO SATUAN</h2></div><small id="pfc" style="margin:8px 0"></small><div class="pgrid" id="pgrid"></div><div id="pfb" hidden><button class="pri" onclick="dlAll()">⬇ UNDUH SEMUA FOTO (ZIP)</button><button class="bt" style="width:100%;margin-top:8px" onclick="shAll()">📤 Bagikan semua foto</button></div></div>
 <button class="pri" onclick="save()">💾 SIMPAN LAPORAN HARI INI</button>
 </section>
 
@@ -433,7 +435,7 @@ let j=H(`📋 *_TUGAS SEBELUM PULANG GRILLER (${S.shift})_*\n🏢 *_SUKIYAKI RIN
 j+=tk.length?tk.map((x,i)=>`- ${x.title.trim()||'Tugas #'+(i+1)} : ${x.done?'✅':'⏳'}${x.note.trim()?` (${x.note.trim()})`:''}`).join('\n')+'\n':'_Belum ada data jobdesk yang diisi._\n';
 if(nt)j+=`\n📝 *Keterangan :*\n${nt}\n`;if(np)j+=`\n📸 *Lampiran Foto Dokumentasi :* ${np} foto`;$('#t4').value=j;
 $('#badge').textContent=fd();return{L,tk,nt}}
-const updD=deb(()=>{texts();if(TAB=='rep'){drawB();drawW();drawJ('cvJ2')}if(TAB=='job')drawJ('cvJ');if(TAB=='dash')rDash()},350);
+const updD=deb(()=>{texts();if(TAB=='rep'){drawB();drawW();drawJ('cvJ2');pfInfo()}if(TAB=='job')drawJ('cvJ');if(TAB=='dash')rDash()},350);
 const upd=(...a)=>{updD(...a);queueSave()};
 function drawB(){const{L}=texts();return draw('#cvB','REPORT STOK DAGING',L.beef.map(b=>({n:b.name,s:F(b.qty)+' gr',u:b.url,cap:true})),'TOTAL '+F(L.beef.reduce((a,b)=>a+b.qty,0))+' GR','#f59e0b')}
 function drawW(){const{L}=texts();return draw('#cvW','REPORT BAHAN BAKU WASTE',L.waste.map(w=>({n:w.name,s:w.qty>0?F(w.qty)+' '+w.unit:'TERLAMPIR',u:w.url,cap:true})),'TOTAL '+L.waste.length+' ITEM','#fb7185')}
@@ -597,6 +599,29 @@ function dlBlob(b,name){const a=document.createElement('a');a.download=name;a.hr
 const BL={},BR={},BV={},BP={};
 function prepBlob(id,v){const c=$('#'+id);if(!c)return;setTimeout(()=>{if(BV[id]!=v)return;BL[id]=new Promise(res=>c.toBlob(b=>{if(BV[id]==v)BR[id]=b;res(b)},'image/jpeg',.92))},30)}
 async function getBlob(id){for(let i=0;i<50&&BP[id];i++)await new Promise(r=>setTimeout(r,150));await new Promise(r=>setTimeout(r,60));if(BL[id])return BL[id];const c=$('#'+id);return new Promise(r=>c.toBlob(r,'image/jpeg',.92))}
+// ---------- foto satuan: unduh/bagikan semua foto asli (bukan kolase) ----------
+const u2a=u=>{const b=atob(u.split(',')[1]),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a};
+function allPhotos(){const L=lists(),out=[],n={},cl=t=>String(t).replace(/[^\w ().-]+/g,'').trim().slice(0,40)||'foto';
+const add=(dir,name,u)=>{if(!u||!/^data:image/.test(u))return;n[dir]=(n[dir]||0)+1;out.push({path:`${dir}/${String(n[dir]).padStart(2,'0')}_${cl(name)}.jpg`,u})};
+L.beef.forEach(b=>add('Daging',b.name,b.url));L.auto.forEach(a=>add('Bar_Minuman_Dessert',a.name,a.url));
+L.waste.filter(w=>!L.auto.includes(w)).forEach(w=>add('Waste',w.name,w.url));(S.jp||[]).forEach((q,i)=>add('Jobdesk','Jobdesk '+(i+1),q.u));return out}
+const CT=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+const crc=a=>{let c=-1;for(let i=0;i<a.length;i++)c=CT[(c^a[i])&255]^(c>>>8);return(c^-1)>>>0};
+function zipPhotos(files){const enc=new TextEncoder(),parts=[],cen=[],d=new Date(),dt=(d.getFullYear()-1980)<<9|(d.getMonth()+1)<<5|d.getDate(),tm=d.getHours()<<11|d.getMinutes()<<5|d.getSeconds()>>1;let off=0;
+files.forEach(f=>{const nm=enc.encode(f.path),data=f.data,c=crc(data),h=new DataView(new ArrayBuffer(30));
+h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x0800,true);h.setUint16(10,tm,true);h.setUint16(12,dt,true);h.setUint32(14,c,true);h.setUint32(18,data.length,true);h.setUint32(22,data.length,true);h.setUint16(26,nm.length,true);
+parts.push(h.buffer,nm,data);
+const e=new DataView(new ArrayBuffer(46));e.setUint32(0,0x02014b50,true);e.setUint16(4,20,true);e.setUint16(6,20,true);e.setUint16(8,0x0800,true);e.setUint16(12,tm,true);e.setUint16(14,dt,true);e.setUint32(16,c,true);e.setUint32(20,data.length,true);e.setUint32(24,data.length,true);e.setUint16(28,nm.length,true);e.setUint32(42,off,true);
+cen.push(e.buffer,nm);off+=30+nm.length+data.length});
+const cs=cen.reduce((a,b)=>a+b.byteLength,0),z=new DataView(new ArrayBuffer(22));z.setUint32(0,0x06054b50,true);z.setUint16(8,files.length,true);z.setUint16(10,files.length,true);z.setUint32(12,cs,true);z.setUint32(16,off,true);
+return new Blob([...parts,...cen,z.buffer],{type:'application/zip'})}
+function dlAll(){const P=allPhotos();if(!P.length)return toast('Belum ada foto untuk diunduh',1);toast('Menyiapkan ZIP…');setTimeout(()=>{dlBlob(zipPhotos(P.map(q=>({path:q.path,data:u2a(q.u)}))),`Foto_Inventory_${S.date}.zip`);toast(P.length+' foto diunduh dalam ZIP')},50)}
+async function shAll(){const P=allPhotos();if(!P.length)return toast('Belum ada foto untuk dibagikan',1);const fs=P.map(q=>new File([u2a(q.u)],q.path.replace('/','_'),{type:'image/jpeg'}));
+try{if(navigator.canShare&&navigator.canShare({files:fs})){await navigator.share({files:fs,title:'Foto '+OL()+' '+fd()});return}}catch(e){if(e.name=='AbortError')return}toast('Perangkat tidak mendukung bagikan banyak foto. Pakai Unduh ZIP',1)}
+function dlOne(i){const q=allPhotos()[i];if(!q)return;dlBlob(new Blob([u2a(q.u)],{type:'image/jpeg'}),q.path.replace('/','_'));toast('Foto diunduh')}
+function pfInfo(){const P=allPhotos(),c=$('#pfc'),gr=$('#pgrid');if(!c)return;
+c.textContent=P.length?P.length+' foto siap diunduh. Ukuran asli (maks 1280 px) dengan keterangan tanggal & jam, tanpa dikecilkan jadi kolase. Ketuk foto untuk mengunduh satuan.':'Belum ada foto. Foto dari Inventory, Waste, dan Jobdesk akan muncul di sini.';
+gr.innerHTML=P.map((q,i)=>`<button onclick="dlOne(${i})"><img src="${q.u}" alt=""><span>${q.path.split('/')[0].replace(/_/g,' ')}</span></button>`).join('');$('#pfb').hidden=!P.length}
 async function dl(id,p){let b=BR[id];if(!b){toast('Menyiapkan gambar…');b=await getBlob(id)}if(!b)return toast('Gagal membuat gambar',1);dlBlob(b,`${p}_${S.date}.jpg`);toast('Gambar berhasil diunduh')}
 
 let WID='';
