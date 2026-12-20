@@ -229,7 +229,6 @@ body{background-color:var(--bg);background-image:radial-gradient(circle at 12% 0
 <div class="card"><h2>⚡ AKSES CEPAT</h2><div class="qa"><button class="bt" onclick="tab('inp')">📋 Isi Inventory</button><button class="bt" onclick="tab('waste')">🗑️ Waste</button><button class="bt" onclick="tab('job')">✅ Jobdesk</button><button class="bt" onclick="tab('rep')">📊 Laporan</button></div></div>
 </section>
 <section id="v-inp" hidden>
-<div class="card"><button class="pri" id="mic">🎤 ISI PAKAI SUARA</button><small id="micx" style="margin-top:8px">Sebutkan nama item lalu angkanya, misalnya “lemon tea 500” atau “shank 4” (daging = jumlah plate).</small></div>
 <div class="card"><h2>📅 INFORMASI LAPORAN</h2><div class="g2">
 <label>Tanggal laporan<input id="dt" type="date" class="in"></label>
 <label>Executed by<input id="ex" class="in" placeholder="Nama petugas"></label></div>
@@ -776,15 +775,6 @@ el('wana').innerHTML=top.length?`<small>${c} catatan waste dalam 7 hari${old.len
 function odd(i){const v=num(S,i),a=H.filter(r=>r.date!==S.date).map(r=>num(r,i)).filter(x=>x>0).sort((x,y)=>x-y);if(a.length<3)return;const med=a[a.length>>1];
 if(v>med*3&&!confirm(`Angka ${i.n} (${F(v)}) jauh di atas biasanya (sekitar ${F(med)}). Sudah benar?`)){if(i.beef){setB(i.id,'');rBeef()}else{setRaw(i.id,'');rInput()}toast('Dikosongkan, silakan isi ulang')}}
 document.addEventListener('change',e=>{const m=(e.target.getAttribute('oninput')||'').match(/^set(?:Raw|B)\('([^']+)'/);if(m){const i=items.find(x=>x.id===m[1]);i&&odd(i)}});
-const norm=t=>' '+t.toLowerCase().replace(/lemon (tea|ade)/g,'lemon$1').replace(/kim chi/g,'kimchi').replace(/(\d)\.(\d{3})(?!\d)/g,'$1$2').replace(/(\d),(\d)/g,'$1.$2').replace(/[^a-z0-9. ]/g,' ').replace(/\s+/g,' ').trim()+' ';
-window.voiceFill=text=>{const t=norm(text),q=t.match(/\d+(\.\d+)?(?=\D*$)/),hit=[];
-items.forEach(i=>{const w=norm(i.n).trim().split(' ');[w.join(' '),w.slice(0,2).join(' '),w.slice(0,2).join(''),w[0],w.join('')].forEach(a=>{if(t.includes(' '+a+' '))hit.push([a.length,i,a===w.join(' ')?1:0])})});
-hit.sort((a,b)=>b[0]-a[0]||b[2]-a[2]);if(!q||!hit.length||hit.some(h=>h[0]===hit[0][0]&&h[2]===hit[0][2]&&h[1]!==hit[0][1]))return toast('Belum paham: “'+text+'”. Sebut nama item lalu angka',1);
-const i=hit[0][1];if(lockId())return needPhoto(lockId());
-if(i.beef){BSEL={c:BF.findIndex(c=>c[2].some(x=>x[0]===i.id)),id:i.id};rBeef();setB(i.id,q[0])}else{setRaw(i.id,q[0]);rInput()}
-toast(i.n+': '+q[0]+(i.beef?' plate':''));odd(i)};
-el('mic').onclick=()=>{const R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R)return toast('Browser ini belum mendukung input suara',1);
-const x=new R();x.lang='id-ID';x.onresult=e=>voiceFill(e.results[0][0].transcript);x.onerror=()=>toast('Suara gagal. Cek izin mikrofon dan internet',1);x.start();toast('Mendengarkan…')};
 const sky=()=>document.body.dataset.sh=S.shift;sky();setInterval(sky,1000);setTimeout(load,500);setInterval(()=>{if(!el('v-dash').hidden)load()},5000)})();
 </script>
 </body></html>

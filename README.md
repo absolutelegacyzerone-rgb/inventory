@@ -26,7 +26,7 @@ Data di HP tidak terhapus karena update.
 - Ganti shift (atau tap shift yang sama) tidak lagi menghapus centang tugas tanpa konfirmasi; foto bertanda tugas tidak hilang dari kolase.
 - Foto yang gagal dibaca (mis. HEIC) menampilkan pesan, tidak lagi menggantung. Zona waktu cap foto otomatis (WIB/WITA/WIT).
 - Data lama/backup dinormalisasi; restore divalidasi dan meminta konfirmasi jika menimpa; backup memakai satu transaksi.
-- Perintah suara "nasi 500" kini dikenali. Tanggal otomatis maju saat hari berganti (laporan lama tersimpan dulu).
+- Tanggal otomatis maju saat hari berganti (laporan lama tersimpan dulu).
 - Semua input di-escape / disanitasi (nama petugas, outlet, judul tugas, isi backup).
 - Dashboard lebih ringan (riwayat di-cache tanpa foto), autosave dilewati jika tidak ada perubahan.
 - Service worker tidak menyimpan respons error dan melewati cache HTTP. Tema terang/gelap tersimpan.
