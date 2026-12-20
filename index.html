@@ -550,12 +550,21 @@ Latih dasar-dasarnya sampai menjadi kebiasaan
 Kehormatan kerja tampak dari hasil yang jujur
 Selesaikan tugas sebelum meninggalkan pos`.split('\n')]];
 function wisdom(d){const n=Math.floor(Date.parse(d)/864e5)||0,[cat,icon,a]=DJW[n%DJW.length];return{cat,icon,text:a[Math.floor(n/DJW.length)%a.length]}}
-async function draw(sel,title,items,foot,acc,notes=[],nt=''){
+// Kolase adaptif: sampai 6 foto = 2 kolom (besar), 7-12 foto = 3 kolom, lebih dari 12 = dipecah jadi beberapa gambar
+const PARTS={},pids=id=>Array.from({length:PARTS[id]||1},(_,k)=>k?`${id}_p${k}`:id);
+async function draw(sel,title,items,foot,acc,notes=[],nt=''){const id=sel.slice(1),its=items.filter(i=>i.u),np=Math.max(1,Math.ceil(its.length/12)),per=Math.ceil(its.length/np)||1;
+const old=PARTS[id]||1;PARTS[id]=np;let prev=$(sel);
+for(let k=1;k<np;k++){let c=$('#'+id+'_p'+k);if(!c){c=document.createElement('canvas');c.id=id+'_p'+k;c.className=prev.className;c.style.cssText=prev.style.cssText;prev.after(c)}prev=c}
+for(let k=1;k<np;k++){const q=id+'_p'+k;BP[q]=1;BL[q]=null;BR[q]=null}
+for(let k=np;k<old;k++){const c=$('#'+id+'_p'+k);if(c)c.remove();delete BL[id+'_p'+k];delete BR[id+'_p'+k]}
+for(let k=0;k<np;k++){const ch=its.slice(k*per,(k+1)*per),C=its.length>6?3:2;
+await drawPart(k?'#'+id+'_p'+k:sel,np>1?`${title} (${k+1}/${np})`:title,ch,foot,acc,k?[]:notes,k?'':nt,C)}}
+async function drawPart(sel,title,items,foot,acc,notes=[],nt='',C=2){
 const _id=sel.slice(1),_v=BV[_id]=(BV[_id]||0)+1;BL[_id]=null;BR[_id]=null;BP[_id]=1;
 await Promise.all([document.fonts.load('900 30px Orbitron'),document.fonts.load('700 28px Rajdhani')]).catch(()=>{});
 const c=$(sel),x=c.getContext('2d'),W=1440,P=40,G=30,F2=14,CAP=116,HT=190,FT=72,AV=W-2*P,its=items.filter(i=>i.u),ims=await Promise.all(its.map(i=>ld(i.u))),n=its.length;
-const ar=k=>ims[k]?ims[k].width/ims[k].height:1.33,HMAX=n==1?1100:900,geo=[];let y=HT;
-for(let i=0;i<n;i+=2){const r=i+1<n?[i,i+1]:[i];let h=r.length==2?(AV-G-4*F2)/(ar(r[0])+ar(r[1])):((n==1?AV-2*F2:(AV-G)/2-2*F2)/ar(r[0]));h=Math.min(h,HMAX);
+const ar=k=>ims[k]?ims[k].width/ims[k].height:1.33,HMAX=n==1?1100:900,geo=[];let y=HT;const colw=(AV-G*(C-1))/C-2*F2;
+for(let i=0;i<n;i+=C){const r=[];for(let j=i;j<Math.min(n,i+C);j++)r.push(j);const m=r.length,sa=r.reduce((a,k)=>a+ar(k),0);let h=m==C?(AV-G*(m-1)-2*F2*m)/sa:n==1?(AV-2*F2)/ar(r[0]):colw/(sa/m);h=Math.min(h,HMAX);
 const ws=r.map(k=>h*ar(k)),tot=ws.reduce((a,b)=>a+b+2*F2,0)+G*(r.length-1),cap=r.some(k=>its[k].cap),ch=F2+h+(cap?CAP:F2);let cx=P+(AV-tot)/2;
 r.forEach((k,j)=>{geo.push({k,x:cx,y,w:ws[j],h,cw:ws[j]+2*F2,ch,cap:its[k].cap});cx+=ws[j]+2*F2+G});y+=ch+G}
 const gb=n?y-G:HT+200;
@@ -622,7 +631,8 @@ function dlOne(i){const q=allPhotos()[i];if(!q)return;dlBlob(new Blob([u2a(q.u)]
 function pfInfo(){const P=allPhotos(),c=$('#pfc'),gr=$('#pgrid');if(!c)return;
 c.textContent=P.length?P.length+' foto siap diunduh. Ukuran asli (maks 1280 px) dengan keterangan tanggal & jam, tanpa dikecilkan jadi kolase. Ketuk foto untuk mengunduh satuan.':'Belum ada foto. Foto dari Inventory, Waste, dan Jobdesk akan muncul di sini.';
 gr.innerHTML=P.map((q,i)=>`<button onclick="dlOne(${i})"><img src="${q.u}" alt=""><span>${q.path.split('/')[0].replace(/_/g,' ')}</span></button>`).join('');$('#pfb').hidden=!P.length}
-async function dl(id,p){let b=BR[id];if(!b){toast('Menyiapkan gambar…');b=await getBlob(id)}if(!b)return toast('Gagal membuat gambar',1);dlBlob(b,`${p}_${S.date}.jpg`);toast('Gambar berhasil diunduh')}
+async function dl(id,p){const ids=pids(id);let bs=ids.map(i=>BR[i]);if(bs.some(b=>!b)){toast('Menyiapkan gambar…');bs=await Promise.all(ids.map(getBlob))}if(bs.some(b=>!b))return toast('Gagal membuat gambar',1);
+bs.forEach((b,k)=>setTimeout(()=>dlBlob(b,`${p}_${S.date}${bs.length>1?'_'+(k+1):''}.jpg`),k*500));toast(bs.length>1?bs.length+' gambar diunduh':'Gambar berhasil diunduh')}
 
 let WID='';
 const wa=id=>{WID=id;$('#wm').hidden=false},closeWA=()=>{$('#wm').hidden=true};
@@ -674,9 +684,10 @@ async function doInstall(){if(!DP)return;DP.prompt();try{await DP.userChoice}cat
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 
 // ---------- bagikan kolase ----------
-async function shareC(id,p){const nm=`${p}_${S.date}.jpg`;let b=BR[id];if(!b){toast('Menyiapkan gambar…');b=await getBlob(id)}if(!b)return toast('Gagal membuat gambar',1);
-const f=new File([b],nm,{type:'image/jpeg'});try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:p+' '+fd()});return}}catch(e){if(e.name=='AbortError')return}
-dlBlob(b,nm);toast('Bagikan tidak didukung di perangkat ini, gambar diunduh')}
+async function shareC(id,p){const ids=pids(id);let bs=ids.map(i=>BR[i]);if(bs.some(b=>!b)){toast('Menyiapkan gambar…');bs=await Promise.all(ids.map(getBlob))}if(bs.some(b=>!b))return toast('Gagal membuat gambar',1);
+const nm=k=>`${p}_${S.date}${bs.length>1?'_'+(k+1):''}.jpg`,fs=bs.map((b,k)=>new File([b],nm(k),{type:'image/jpeg'}));
+try{if(navigator.canShare&&navigator.canShare({files:fs})){await navigator.share({files:fs,title:p+' '+fd()});return}}catch(e){if(e.name=='AbortError')return}
+bs.forEach((b,k)=>setTimeout(()=>dlBlob(b,nm(k)),k*500));toast('Bagikan tidak didukung di perangkat ini, gambar diunduh')}
 
 // ---------- rekap xlsx ----------
 const xe=t=>String(t).replace(/[<>&"]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]));
