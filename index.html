@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="manifest" href="manifest.json">
 <script>try{var _t=localStorage.getItem("rin-theme");if(_t)document.documentElement.dataset.theme=_t}catch(e){}</script>
-<meta name="theme-color" content="#0a1230">
+<meta name="theme-color" content="#1e1b4b">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Inventory Rin">
@@ -11,9 +11,9 @@
 <title>Inventory Bar · Sukiyaki Rin</title>
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#eef3fb;--card:rgba(255,255,255,.82);--ink:#0f172a;--mut:#55677f;--line:rgba(15,23,42,.14);--a:#0e7490;--b:#4f46e5;--onc:#ffffff;--ok:#059669;--bad:#e11d48;--in:rgba(15,23,42,.05);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#060b18;--card:rgba(15,23,42,.72);--ink:#e6f1ff;--mut:#8aa0c0;--line:rgba(120,170,255,.2);--a:#22d3ee;--b:#a78bfa;--onc:#031018;--ok:#34d399;--bad:#fb7185;--in:rgba(2,6,23,.6)}}
-:root[data-theme="dark"]{--bg:#060b18;--card:rgba(15,23,42,.72);--ink:#e6f1ff;--mut:#8aa0c0;--line:rgba(120,170,255,.2);--a:#22d3ee;--b:#a78bfa;--onc:#031018;--ok:#34d399;--bad:#fb7185;--in:rgba(2,6,23,.6)}
+:root{--bg:#c7d2fe;--g1:#ddd6fe;--g2:#c7d2fe;--g3:#bfdbfe;--card:rgba(255,255,255,.8);--ink:#1e1b4b;--mut:#4b5575;--line:rgba(49,46,129,.2);--a:#2563eb;--b:#7c3aed;--onc:#ffffff;--ok:#059669;--bad:#e11d48;--in:rgba(49,46,129,.07);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1e1b4b;--g1:#2e1065;--g2:#312e81;--g3:#1e3a8a;--card:rgba(26,22,70,.74);--ink:#eef2ff;--mut:#b4bbe8;--line:rgba(165,180,252,.28);--a:#60a5fa;--b:#c084fc;--onc:#0b1030;--ok:#34d399;--bad:#fb7185;--in:rgba(10,8,40,.55)}}
+:root[data-theme="dark"]{--bg:#1e1b4b;--g1:#2e1065;--g2:#312e81;--g3:#1e3a8a;--card:rgba(26,22,70,.74);--ink:#eef2ff;--mut:#b4bbe8;--line:rgba(165,180,252,.28);--a:#60a5fa;--b:#c084fc;--onc:#0b1030;--ok:#34d399;--bad:#fb7185;--in:rgba(10,8,40,.55)}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:600 15px 'Rajdhani','Segoe UI',sans-serif;background-image:radial-gradient(circle at 15% 0,color-mix(in srgb,var(--a) 22%,transparent),transparent 40%),radial-gradient(circle at 95% 30%,color-mix(in srgb,var(--b) 20%,transparent),transparent 40%);background-attachment:fixed;min-height:100vh}
@@ -181,6 +181,33 @@ body[data-sh=MORNING] #sky i:nth-child(1),body[data-sh=MIDDLE] #sky i:nth-child(
 .bdg{padding:10px 4px;border-radius:16px;border:1px solid var(--line);background:var(--in);text-align:center;font-size:12px;line-height:1.2;opacity:.45;filter:grayscale(1)}
 .bdg b{display:block;font-size:26px;margin-bottom:4px}
 .bdg.on{opacity:1;filter:none;border-color:var(--b);box-shadow:0 0 16px color-mix(in srgb,var(--b) 40%,transparent)}
+
+/* === v17: latar gradasi ungu-biru, tombol berwarna lain agar kontras === */
+:root{--sel1:#22d3ee;--sel2:#2dd4bf;--onsel:#042f2e;--cta1:#fbbf24;--cta2:#f97316;--oncta:#2b1300}
+body{background-color:var(--bg);background-image:radial-gradient(circle at 12% 0,rgba(244,114,182,.22),transparent 42%),radial-gradient(circle at 100% 35%,rgba(56,189,248,.22),transparent 45%),linear-gradient(160deg,var(--g1) 0%,var(--g2) 48%,var(--g3) 100%);background-attachment:fixed}
+.pri{background:linear-gradient(90deg,var(--cta1),var(--cta2));color:var(--oncta);box-shadow:0 6px 22px rgba(249,115,22,.42)}
+.hd .bt{background:linear-gradient(90deg,var(--cta1),var(--cta2));color:var(--oncta);border:0;box-shadow:none}
+.seg .on,.nav .on,.chip2.on,.tg,.tkc b{background:linear-gradient(135deg,var(--sel1),var(--sel2));color:var(--onsel)}
+.nav .on{box-shadow:0 3px 12px rgba(34,211,238,.45)}
+.chip2.on{box-shadow:0 3px 12px rgba(34,211,238,.4)}
+.chip2.on i{background:#0b1030;color:#fff}
+.seg .bad{background:var(--bad);color:#fff}
+.bt{background:color-mix(in srgb,#fff 16%,var(--card));border:1px solid color-mix(in srgb,var(--ink) 30%,transparent)}
+.bt:hover{border-color:var(--sel1);background:color-mix(in srgb,var(--sel1) 16%,var(--card))}
+.shb{background:linear-gradient(90deg,#fdba74,#fb923c);color:#2b1300;font-weight:800}
+.dlb{background:#f9a8d4;color:#3b0a24;border:0;font-weight:800}
+.wab{background:#25d366;color:#052e16;font-weight:800}
+.cam{border-color:var(--sel1)}
+.ck.on{color:var(--sel1);text-shadow:0 0 8px var(--sel1)}
+.btns{flex-wrap:nowrap}.btns button{padding:0 12px;white-space:nowrap}.btns .shb{flex:1;min-width:0}
+/* pilihan WhatsApp */
+.wch{display:grid;gap:10px;margin:14px 0 10px}
+.wpa{display:flex;align-items:center;gap:12px;width:100%;padding:14px;border:0;border-radius:16px;font:800 16px 'Rajdhani',sans-serif;text-align:left;cursor:pointer;transition:transform .1s}
+.wpa:active{transform:scale(.98)}
+.wpa i{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:900 15px 'Orbitron',sans-serif;font-style:normal;background:rgba(255,255,255,.9)}
+.wpa b{display:block;font-size:17px}.wpa small{color:inherit;opacity:.85;margin:0}
+.wpa.wa{background:#25d366;color:#052e16;box-shadow:0 6px 20px rgba(37,211,102,.4)}.wpa.wa i{color:#128c3f}
+.wpa.wb{background:#075e54;color:#fff}.wpa.wb i{color:#075e54}
 </style></head>
 <body>
 <header class="hd"><div><h1>INVENTORY BAR</h1><p>SUKIYAKI RIN · <span id="olh">CIPUTRA WORLD</span></p><p style="letter-spacing:.06em;margin-top:3px"><b style="color:var(--a)">By Iksan Maulana</b> · <span id="sv"></span></p></div>
@@ -259,6 +286,9 @@ body[data-sh=MORNING] #sky i:nth-child(1),body[data-sh=MIDDLE] #sky i:nth-child(
 <button data-t="his" onclick="tab('his')"><span>🗂️</span>Riwayat</button>
 </nav>
 <div id="toast" hidden></div>
+<div class="modal" id="wm" hidden onclick="if(event.target==this)closeWA()"><div class="sheet"><h2 style="margin:0 0 4px;font-size:15px">Kirim lewat WhatsApp mana?</h2><small>Pilih aplikasi yang dipakai untuk mengirim laporan ini.</small>
+<div class="wch"><button class="wpa wa" onclick="sendWA('wa')"><i>WA</i><span><b>WhatsApp</b><small>Aplikasi biasa (utama)</small></span></button><button class="wpa wb" onclick="sendWA('biz')"><i>WB</i><span><b>WhatsApp Business</b><small>Jika memakai 2 WhatsApp</small></span></button></div>
+<div class="btns" style="margin-top:0"><button class="bt" onclick="copyWA()">📋 Salin teks saja</button><button class="bt" onclick="closeWA()">Batal</button></div></div></div>
 <div class="modal" id="jm" hidden onclick="if(event.target==this)closeJM()"><div class="sheet" id="jsheet"></div></div>
 <input type="file" id="fi" accept="image/*" hidden>
 <script>
@@ -512,6 +542,7 @@ Kehormatan kerja tampak dari hasil yang jujur
 Selesaikan tugas sebelum meninggalkan pos`.split('\n')]];
 function wisdom(d){const n=Math.floor(Date.parse(d)/864e5)||0,[cat,icon,a]=DJW[n%DJW.length];return{cat,icon,text:a[Math.floor(n/DJW.length)%a.length]}}
 async function draw(sel,title,items,foot,acc,notes=[],nt=''){
+const _id=sel.slice(1),_v=BV[_id]=(BV[_id]||0)+1;BL[_id]=null;BR[_id]=null;BP[_id]=1;
 await Promise.all([document.fonts.load('900 30px Orbitron'),document.fonts.load('700 28px Rajdhani')]).catch(()=>{});
 const c=$(sel),x=c.getContext('2d'),W=1440,P=40,G=30,F2=14,CAP=116,HT=190,FT=72,AV=W-2*P,its=items.filter(i=>i.u),ims=await Promise.all(its.map(i=>ld(i.u))),n=its.length;
 const ar=k=>ims[k]?ims[k].width/ims[k].height:1.33,HMAX=n==1?1100:900,geo=[];let y=HT;
@@ -553,11 +584,21 @@ if(nls.length){x.textAlign='left';x.fillStyle='#fcd34d';x.font=`600 26px ${BF2}`
 x.save();x.fillStyle='rgba(12,20,48,.94)';x.beginPath();x.roundRect(P,my,W-2*P,mh,18);x.fill();const mg=x.createLinearGradient(P,0,W-P,0);mg.addColorStop(0,'#38bdf8');mg.addColorStop(1,'#a78bfa');x.strokeStyle=mg;x.lineWidth=3;x.shadowColor='#818cf8';x.shadowBlur=20;x.stroke();x.restore();
 x.textAlign='center';x.fillStyle='#a5b4fc';x.font=`900 24px ${HF}`;x.fillText(wd.icon+'  '+wd.cat,W/2,my+38);x.fillStyle='#f1f5ff';x.font=`italic 700 28px ${BF2}`;ml.forEach((l,k)=>x.fillText(l,W/2,my+78+k*34));
 let fg=x.createLinearGradient(0,0,W,0);fg.addColorStop(0,acc+'33');fg.addColorStop(1,'#a78bfa33');x.fillStyle=fg;x.fillRect(0,fy,W,FT);x.fillStyle=acc;x.fillRect(0,fy,W,3);
-x.textAlign='center';x.fillStyle='#fff';x.font=`900 26px ${HF}`;x.fillText(foot,W/2,fy+47);x.fillStyle=acc;x.font=`800 18px ${HF}`;x.fillText('© 2026  ·  IKSAN MAULANA',W/2,H-16)}
-function dlBlob(b,name){const a=document.createElement('a');a.download=name;a.href=URL.createObjectURL(b);a.style.display='none';document.body.appendChild(a);a.click();setTimeout(()=>{a.remove();URL.revokeObjectURL(a.href)},4000)}
-function dl(id,p){const c=$('#'+id);c.toBlob(b=>{dlBlob(b,`${p}_${S.date}.png`);toast('Kolase berhasil diunduh')},'image/png')}
+x.textAlign='center';x.fillStyle='#fff';x.font=`900 26px ${HF}`;x.fillText(foot,W/2,fy+47);x.fillStyle=acc;x.font=`800 18px ${HF}`;x.fillText('© 2026  ·  IKSAN MAULANA',W/2,H-16);BP[_id]=0;if(BV[_id]==_v)prepBlob(_id,_v)}
+function dlBlob(b,name){const a=document.createElement('a');a.download=name;a.href=URL.createObjectURL(b);a.style.display='none';document.body.appendChild(a);a.click();setTimeout(()=>{a.remove();URL.revokeObjectURL(a.href)},30000)}
+// Gambar dikodekan JPEG di latar belakang begitu kolase selesai digambar, jadi Bagikan/Unduh langsung jalan tanpa menunggu.
+const BL={},BR={},BV={},BP={};
+function prepBlob(id,v){const c=$('#'+id);if(!c)return;setTimeout(()=>{if(BV[id]!=v)return;BL[id]=new Promise(res=>c.toBlob(b=>{if(BV[id]==v)BR[id]=b;res(b)},'image/jpeg',.92))},30)}
+async function getBlob(id){for(let i=0;i<50&&BP[id];i++)await new Promise(r=>setTimeout(r,150));await new Promise(r=>setTimeout(r,60));if(BL[id])return BL[id];const c=$('#'+id);return new Promise(r=>c.toBlob(r,'image/jpeg',.92))}
+async function dl(id,p){let b=BR[id];if(!b){toast('Menyiapkan gambar…');b=await getBlob(id)}if(!b)return toast('Gagal membuat gambar',1);dlBlob(b,`${p}_${S.date}.jpg`);toast('Gambar berhasil diunduh')}
 
-const wa=id=>window.open('https://wa.me/?text='+encodeURIComponent($('#'+id).value),'_blank');
+let WID='';
+const wa=id=>{WID=id;$('#wm').hidden=false},closeWA=()=>{$('#wm').hidden=true};
+function sendWA(k){const t=encodeURIComponent($('#'+WID).value),web='https://wa.me/?text='+t,ua=navigator.userAgent;closeWA();
+if(/Android/i.test(ua))location.href=`intent://send?text=${t}#Intent;scheme=whatsapp;package=${k=='biz'?'com.whatsapp.w4b':'com.whatsapp'};S.browser_fallback_url=${encodeURIComponent(web)};end`;
+else if(/iPhone|iPad|iPod/i.test(ua))location.href=k=='biz'?'whatsapp-business://send?text='+t:web;
+else window.open(web,'_blank','noopener')}
+function copyWA(){const e=$('#'+WID);closeWA();const ok=()=>toast('Teks disalin'),fb=()=>{try{e.select();document.execCommand('copy')?ok():toast('Gagal menyalin',1)}catch(_){toast('Gagal menyalin',1)}};navigator.clipboard?navigator.clipboard.writeText(e.value).then(ok).catch(fb):fb()}
 
 
 // ---------- dashboard ----------
@@ -601,7 +642,9 @@ async function doInstall(){if(!DP)return;DP.prompt();try{await DP.userChoice}cat
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 
 // ---------- bagikan kolase ----------
-function shareC(id,p){$('#'+id).toBlob(async b=>{const f=new File([b],`${p}_${S.date}.png`,{type:'image/png'});try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:p+' '+fd()});return}}catch(e){if(e.name=='AbortError')return}dl(id,p)},'image/png')}
+async function shareC(id,p){const nm=`${p}_${S.date}.jpg`;let b=BR[id];if(!b){toast('Menyiapkan gambar…');b=await getBlob(id)}if(!b)return toast('Gagal membuat gambar',1);
+const f=new File([b],nm,{type:'image/jpeg'});try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:p+' '+fd()});return}}catch(e){if(e.name=='AbortError')return}
+dlBlob(b,nm);toast('Bagikan tidak didukung di perangkat ini, gambar diunduh')}
 
 // ---------- rekap xlsx ----------
 const xe=t=>String(t).replace(/[<>&"]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]));

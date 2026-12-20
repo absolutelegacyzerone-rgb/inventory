@@ -32,3 +32,8 @@ Data di HP tidak terhapus karena update.
 - Service worker tidak menyimpan respons error dan melewati cache HTTP. Tema terang/gelap tersimpan.
 - "+ Tugas" kini dimulai belum dicentang.
 - Tombol 📷 kini langsung membuka kamera belakang (capture); galeri jadi tombol terpisah 🖼 (Inventory/Waste/Jobdesk).
+
+## Catatan versi 17
+- Bagikan gambar & Unduh jauh lebih cepat: gambar disiapkan di latar belakang (JPEG) begitu kolase selesai, jadi saat tombol ditekan langsung jalan. Berkas hasil kini berformat .jpg.
+- Tombol WhatsApp menampilkan pilihan: WhatsApp (utama, di atas) atau WhatsApp Business, plus opsi salin teks.
+- Tampilan utama bergradasi ungu-biru; tombol aksi memakai warna berbeda (oranye, hijau WhatsApp, pink, aqua untuk yang aktif) agar tidak menyatu dengan latar.
