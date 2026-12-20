@@ -200,6 +200,7 @@ body{background-color:var(--bg);background-image:radial-gradient(circle at 12% 0
 .cam{border-color:var(--sel1)}
 .ck.on{color:var(--sel1);text-shadow:0 0 8px var(--sel1)}
 .btns{flex-wrap:nowrap}.btns button{padding:0 12px;white-space:nowrap}.btns .shb{flex:1;min-width:0}
+body.typing{padding-bottom:60vh}body.typing .nav{display:none}
 /* pilihan WhatsApp */
 .wch{display:grid;gap:10px;margin:14px 0 10px}
 .wpa{display:flex;align-items:center;gap:12px;width:100%;padding:14px;border:0;border-radius:16px;font:800 16px 'Rajdhani',sans-serif;text-align:left;cursor:pointer;transition:transform .1s}
@@ -775,6 +776,18 @@ el('wana').innerHTML=top.length?`<small>${c} catatan waste dalam 7 hari${old.len
 function odd(i){const v=num(S,i),a=H.filter(r=>r.date!==S.date).map(r=>num(r,i)).filter(x=>x>0).sort((x,y)=>x-y);if(a.length<3)return;const med=a[a.length>>1];
 if(v>med*3&&!confirm(`Angka ${i.n} (${F(v)}) jauh di atas biasanya (sekitar ${F(med)}). Sudah benar?`)){if(i.beef){setB(i.id,'');rBeef()}else{setRaw(i.id,'');rInput()}toast('Dikosongkan, silakan isi ulang')}}
 document.addEventListener('change',e=>{const m=(e.target.getAttribute('oninput')||'').match(/^set(?:Raw|B)\('([^']+)'/);if(m){const i=items.find(x=>x.id===m[1]);i&&odd(i)}});
+// Saat mengetik, kolom otomatis tergulir ke atas keyboard (menu bawah disembunyikan sementara)
+(()=>{const vv=window.visualViewport,Q=x=>document.querySelector(x);let tm;
+const typ=e=>e&&e.matches&&e.matches('input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=range]):not([type=button]),textarea,select');
+function fit(){const a=document.activeElement;if(!typ(a))return;
+const ot=vv?vv.offsetTop:0,vh=vv?vv.height:innerHeight,top=ot+(Q('.hd')?Q('.hd').offsetHeight:0)+10,bot=ot+vh-12,ed=a.closest('#bed');
+let r=(ed||a).getBoundingClientRect();if(r.height>bot-top)r=a.getBoundingClientRect();
+let d=0;if(r.bottom>bot)d=r.bottom-bot;else if(r.top<top)d=r.top-top;
+if(Math.abs(d)>2)window.scrollBy({top:d,behavior:'smooth'})}
+const later=()=>{clearTimeout(tm);tm=setTimeout(fit,120)};
+document.addEventListener('focusin',e=>{if(!typ(e.target))return;document.body.classList.add('typing');setTimeout(fit,350);setTimeout(fit,800)});
+document.addEventListener('focusout',()=>setTimeout(()=>{if(!typ(document.activeElement))document.body.classList.remove('typing')},150));
+if(vv){vv.addEventListener('resize',later);vv.addEventListener('scroll',later)}else addEventListener('resize',later)})();
 const sky=()=>document.body.dataset.sh=S.shift;sky();setInterval(sky,1000);setTimeout(load,500);setInterval(()=>{if(!el('v-dash').hidden)load()},5000)})();
 </script>
 </body></html>
