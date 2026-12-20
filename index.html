@@ -201,6 +201,12 @@ body{background-color:var(--bg);background-image:radial-gradient(circle at 12% 0
 .ck.on{color:var(--sel1);text-shadow:0 0 8px var(--sel1)}
 .btns{flex-wrap:nowrap}.btns button{padding:0 12px;white-space:nowrap}.btns .shb{flex:1;min-width:0}
 body.typing{padding-bottom:60vh}body.typing .nav{display:none}
+#bedw.pop{position:fixed;inset:0;z-index:50;margin:0!important;display:flex;align-items:flex-start;justify-content:center;padding:calc(env(safe-area-inset-top,0px) + 76px) 14px 14px;background:rgba(8,6,32,.66);backdrop-filter:blur(3px);overflow:auto;overscroll-behavior:contain}
+#bedw.pop #bed{width:100%;max-width:440px;margin:0;padding:14px;background:linear-gradient(var(--card),var(--card)),var(--bg);border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.5);animation:popin .18s ease-out}
+@keyframes popin{from{transform:translateY(-10px) scale(.97);opacity:0}}
+body:has(#bedw.pop){overflow:hidden}
+*:has(>#bedw.pop),*:has(>#beef #bedw.pop),.card:has(#bedw.pop),section:has(#bedw.pop){backdrop-filter:none!important;-webkit-backdrop-filter:none!important;transform:none!important;filter:none!important;animation:none!important}
+body:has(#bedw.pop) #toast{bottom:auto;top:calc(env(safe-area-inset-top,0px) + 14px)}
 /* pilihan WhatsApp */
 .wch{display:grid;gap:10px;margin:14px 0 10px}
 .wpa{display:flex;align-items:center;gap:12px;width:100%;padding:14px;border:0;border-radius:16px;font:800 16px 'Rajdhani',sans-serif;text-align:left;cursor:pointer;transition:transform .1s}
@@ -365,8 +371,9 @@ const bsumT=()=>{const L=lists();return `Total ${F(L.beef.reduce((a,b)=>a+b.qty,
 function rBeef(){$('#gm35').className=S.mult==35?'on':'';$('#gm70').className=S.mult==70?'on':'';
 const c=BF[BSEL.c];let ed='<small>Pilih item di atas untuk mengisi jumlah plate dan foto.</small>';
 if(BSEL.id){const id=BSEL.id,m=g(id).mult||S.mult,t=bt(id);
-ed=`<div class="it ${t>0?(g(id).photo?'okc':'warn'):''}" id="bed"><div class="r"><b>🥩 ${nmB(id)}</b><span class="cv" id="br-${id}">${F(t)} gr</span></div><div class="r2" style="margin:10px 0"><div class="seg"><button class="${m==35?'on':''}" onclick="setM('${id}',35)">×35</button><button class="${m==70?'on':''}" onclick="setM('${id}',70)">×70</button></div><input id="bpl" class="in" style="flex:1;min-width:0" type="number" inputmode="decimal" step="any" min="0" placeholder="Jumlah plate" value="${g(id).raw}" oninput="setB('${id}',this.value)"></div>${pc('it:'+id)}<small id="bwarn" style="color:var(--bad);margin-top:6px;font-weight:700" ${t>0&&!g(id).photo?'':'hidden'}>⚠ Lampirkan bukti foto dulu. Menu lain terkunci sampai foto ada (atau kosongkan jumlahnya).</small></div>`}
-$('#beef').innerHTML=`<div class="chips cat" id="bcats">${catsHTML()}</div><div class="chips its" id="bitems" style="margin-top:12px">${c[2].map(([id])=>chipI(id)).join('')}</div><div id="bedw" style="margin-top:12px">${ed}</div><small id="bsum" style="margin-top:10px">${bsumT()}</small>`;syncLock()}
+ed=`<div class="it ${t>0?(g(id).photo?'okc':'warn'):''}" id="bed"><div class="r"><b>🥩 ${nmB(id)}</b><span class="cv" id="br-${id}">${F(t)} gr</span><button class="bt" style="min-height:36px;padding:0 12px" onclick="bClose()" aria-label="Tutup">✕</button></div><div class="r2" style="margin:10px 0"><div class="seg"><button class="${m==35?'on':''}" onclick="setM('${id}',35)">×35</button><button class="${m==70?'on':''}" onclick="setM('${id}',70)">×70</button></div><input id="bpl" class="in" style="flex:1;min-width:0" type="number" inputmode="decimal" step="any" min="0" placeholder="Jumlah plate" value="${g(id).raw}" oninput="setB('${id}',this.value)"></div>${pc('it:'+id)}<small id="bwarn" style="color:var(--bad);margin-top:6px;font-weight:700" ${t>0&&!g(id).photo?'':'hidden'}>⚠ Lampirkan bukti foto dulu. Menu lain terkunci sampai foto ada (atau kosongkan jumlahnya).</small><button class="pri" style="width:100%;margin-top:12px" onclick="bClose()">✔ Selesai</button></div>`}
+$('#beef').innerHTML=`<div class="chips cat" id="bcats">${catsHTML()}</div><div class="chips its" id="bitems" style="margin-top:12px">${c[2].map(([id])=>chipI(id)).join('')}</div><div id="bedw" class="${BSEL.id?'pop':''}" style="margin-top:12px" onclick="if(event.target===this)bClose()">${ed}</div><small id="bsum" style="margin-top:10px">${bsumT()}</small>`;syncLock()}
+function bClose(){const l=lockId();if(l)return needPhoto(l);BSEL.id=null;rBeef()}
 function selC(ci){BSEL={c:ci,id:null};rBeef()}
 function selI(id){BSEL.id=BSEL.id==id?null:id;rBeef();const e=$('#bed');if(e)e.scrollIntoView({block:'nearest'});if(BSEL.id&&!g(id).raw)setTimeout(()=>{const e=$('#bpl');e&&e.focus({preventScroll:true})},60)}
 function lockId(){if(TAB!='inp'||!BSEL.id)return null;const id=BSEL.id;return bt(id)>0&&!g(id).photo?id:null}
