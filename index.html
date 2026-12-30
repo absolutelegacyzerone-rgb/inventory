@@ -569,7 +569,7 @@ r.forEach((k,j)=>{geo.push({k,x:cx,y,w:ws[j],h,cw:ws[j]+2*F2,ch,cap:its[k].cap})
 const gb=n?y-G:HT+200;
 x.font=`600 26px ${BF2}`;const ent=notes.map(e=>({...e,ls:wrap(x,e.t,W-2*P-56-80-190)})),nls=nt?wrap(x,'Catatan: '+nt,W-2*P-56):[];
 const nh=(ent.length||nls.length)?86+ent.reduce((a,e)=>a+Math.max(1,e.ls.length)*34+18,0)+(nls.length?nls.length*34+18:0):0;
-const wd=wisdom(S.date);x.font=`italic 700 28px ${BF2}`;const ml=wrap(x,'“'+wd.text+'. Hihuuu”',W-2*P-80),mh=64+ml.length*34,fy=gb+(nh?nh+16:0)+18,my=fy+FT+12;
+const wd=wisdom(S.date);x.font=`italic 700 28px ${BF2}`;const ml=wrap(x,'“'+wd.text+'”',W-2*P-80),mh=64+ml.length*34,fy=gb+(nh?nh+16:0)+18,my=fy+FT+12;
 c.width=W;c.height=my+mh+44;const H=c.height;
 let bg=x.createLinearGradient(0,0,W,H);bg.addColorStop(0,'#040814');bg.addColorStop(.55,'#0a1230');bg.addColorStop(1,'#12072a');x.fillStyle=bg;x.fillRect(0,0,W,H);
 x.strokeStyle='rgba(120,170,255,.06)';x.lineWidth=1;for(let i=0;i<W;i+=60){x.beginPath();x.moveTo(i,0);x.lineTo(i,H);x.stroke()}for(let i=0;i<H;i+=60){x.beginPath();x.moveTo(0,i);x.lineTo(W,i);x.stroke()}
@@ -794,7 +794,7 @@ el('atx').textContent=d+'/'+n;el('abar').style.width=(n?d/n*100:0)+'%';
 const a=[];if(t>f)a.push(['inp','📋 '+(t-f)+' item inventory belum diisi']);if(n>d)a.push(['job','✅ '+(n-d)+' tugas belum dicentang']);if(!S.jp.length)a.push(['job','📸 Belum ada foto dokumentasi']);
 const h=a.length?a.map(([k,v])=>`<button class="bt" onclick="tab('${k}')"><span>${v}</span><span>›</span></button>`).join(''):'<button class="bt" onclick="tab(\'rep\')"><span>🎉 Semua beres, buka laporan</span><span>›</span></button>';
 if(h!==html)el('alist').innerHTML=html=h;
-const w=wisdom(S.date);el('wh').textContent=w.icon+' '+w.cat;el('wq').textContent='“'+w.text+'. Hihuuu”'}
+const w=wisdom(S.date);el('wh').textContent=w.icon+' '+w.cat;el('wq').textContent='“'+w.text+'”'}
 setInterval(()=>{assist()},1000);setTimeout(assist,300)})();
 </script>
 <div id="sky"><i></i><i></i><i></i></div>
